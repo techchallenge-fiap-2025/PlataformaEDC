@@ -8,6 +8,7 @@ const sanitizeCloudName = (cloudName) => {
 };
 
 const env = {
+  nodeEnv: process.env.NODE_ENV || "development",
   port: process.env.PORT || 3000,
   mongoUrl: process.env.MONGO_URL,
   jwtSecret: process.env.JWT_SECRET,

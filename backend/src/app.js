@@ -1,5 +1,6 @@
 const express = require("express");
 const cors = require("cors");
+const path = require("path");
 
 const authRoutes = require("./routes/auth.route.js");
 const userRoutes = require("./routes/user.route.js");
@@ -45,5 +46,14 @@ app.use("/api/dashboard", dashboardRoutes);
 app.use("/api/health", healthRoutes);
 app.use("/api/aluno", alunoRoutes);
 app.use("/api/professor", professorRoutes);
+
+// make our app ready for deployment
+if (process.env.NODE_ENV === "production") {
+  app.use(express.static(path.join(__dirname, "../../frontend/dist")));
+
+  app.get("*", (req, res) => {
+    res.sendFile(path.join(__dirname, "../../frontend/dist", "index.html"));
+  });
+}
 
 module.exports = app;
